@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<ruleset name="Pano FAQ Schema">
+	<file>pano-faqs-schema.php</file>
+	<file>includes</file>
+	<file>src</file>
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+	<config name="minimum_wp_version" value="6.5"/>
+	<rule ref="WordPress"/>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="pano-faqs-schema"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

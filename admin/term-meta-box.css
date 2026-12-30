@@ -1,0 +1,40 @@
+/* =========================================================================
+   Pano FAQ — admin term meta box styles.
+   Only loaded on the category add/edit screens.
+   ========================================================================= */
+
+.pano-faq-admin-row {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 10px 12px;
+	margin-bottom: 8px;
+	border: 1px solid #dcdcde;
+	border-radius: 2px;
+	background: #fff;
+}
+
+.pano-faq-admin-answer {
+	resize: vertical;
+	font-family: inherit;
+	font-size: inherit;
+}
+
+.pano-faq-admin-remove {
+	align-self: flex-start;
+	color: #b32d2e;
+	border: none;
+	background: none;
+	padding: 0;
+	cursor: pointer;
+	font-size: 12px;
+}
+
+.pano-faq-admin-remove:hover {
+	color: #8a2222;
+	text-decoration: underline;
+}
+
+#pano-faq-admin-add-btn {
+	margin-top: 4px;
+}

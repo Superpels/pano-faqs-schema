@@ -1,0 +1,155 @@
+/* =========================================================================
+   Pano FAQ — Front-end accordion styles.
+   All selectors are scoped to .pano-faq. No global overrides.
+
+   Override tokens on .pano-faq or a selector of equal/higher specificity.
+   Overrides on :root won't take effect because .pano-faq wins the cascade:
+
+     .pano-faq {
+       --pano-faq-border-color: #ccc;
+       --pano-faq-radius:       0;
+     }
+
+   Dark mode: only --pano-faq-hover-bg is overridden explicitly. The border
+   and text colours use currentColor / inherit, which adapt to the theme's
+   dark-mode colour scheme automatically.
+   ========================================================================= */
+
+/* ---- Design tokens ----------------------------------------------------- */
+.pano-faq {
+	--pano-faq-color: inherit;
+	--pano-faq-bg: transparent;
+	--pano-faq-border-color: currentcolor;
+	--pano-faq-border-width: 1px;
+	--pano-faq-radius: 0.375rem;
+	--pano-faq-gap: 0.5rem;
+	--pano-faq-padding-block: 0.875rem;
+	--pano-faq-padding-inline: 1rem;
+	--pano-faq-hover-bg: rgba(0, 0, 0, 0.05);
+	--pano-faq-answer-color: inherit;
+	--pano-faq-chevron-size: 0.5em;
+	--pano-faq-chevron-width: 2px;
+	--pano-faq-focus-color: currentcolor;
+	--pano-faq-focus-width: 2px;
+}
+
+/* ---- Dark-mode token overrides ---------------------------------------- */
+@media (prefers-color-scheme: dark) {
+
+	.pano-faq {
+		--pano-faq-hover-bg: rgba(255, 255, 255, 0.07);
+	}
+}
+
+/* ---- Section title ----------------------------------------------------- */
+.pano-faq__title {
+	margin: 0 0 0.75rem;
+}
+
+/* ---- Item (<details> element) ------------------------------------------ */
+.pano-faq__item {
+	border: var(--pano-faq-border-width) solid var(--pano-faq-border-color);
+	border-radius: var(--pano-faq-radius);
+	overflow: hidden; /* clips child backgrounds to rounded corners */
+}
+
+.pano-faq__item + .pano-faq__item {
+	margin-top: var(--pano-faq-gap);
+}
+
+/* ---- Summary / trigger (<summary> element) ----------------------------- */
+.pano-faq__question {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5em;
+	padding: var(--pano-faq-padding-block) var(--pano-faq-padding-inline);
+	list-style: none;       /* Firefox: removes default triangle marker */
+	cursor: pointer;
+	background: var(--pano-faq-bg);
+	color: var(--pano-faq-color);
+	line-height: 1.4;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+/* Chrome / Safari: removes default disclosure triangle */
+.pano-faq__question::-webkit-details-marker {
+	display: none;
+}
+
+.pano-faq__question:hover {
+	background: var(--pano-faq-hover-bg);
+}
+
+/*
+ * Negative outline-offset draws the ring inward, inside overflow: hidden.
+ * Unlike box-shadow, outline survives forced-colors / high-contrast mode
+ * because the OS overrides its color — the user's focus indicator is never
+ * lost.
+ */
+.pano-faq__question:focus-visible {
+	outline: var(--pano-faq-focus-width) solid var(--pano-faq-focus-color);
+	outline-offset: calc(var(--pano-faq-focus-width) * -1);
+}
+
+/* ---- Question heading text --------------------------------------------- */
+.pano-faq__question-text {
+	margin: 0;
+	font-size: inherit;
+	font-weight: 600;
+	line-height: inherit;
+	flex: 1;
+}
+
+/* ---- Chevron indicator (decorative pseudo-element, not in the a11y tree) */
+.pano-faq__question::after {
+	content: "";
+	display: block;
+	flex-shrink: 0;
+	width: var(--pano-faq-chevron-size);
+	height: var(--pano-faq-chevron-size);
+	border-style: solid;
+	border-color: currentcolor;
+	border-width: 0 var(--pano-faq-chevron-width) var(--pano-faq-chevron-width) 0;
+
+	/*
+	 * The right+bottom borders form the bottom-right corner of a square.
+	 * rotate(135deg) → corner points downward ↓  (closed state).
+	 * rotate(315deg) → corner points upward   ↑  (open state).
+	 * Opening interpolates 135→315 (clockwise); closing returns 315→135
+	 * (counterclockwise) — the chevron retraces its path. Visually natural.
+	 */
+	transform: rotate(135deg);
+}
+
+.pano-faq__item[open] > .pano-faq__question::after {
+	transform: rotate(315deg);
+}
+
+/* ---- Answer panel ------------------------------------------------------ */
+.pano-faq__answer {
+	padding: 0 var(--pano-faq-padding-inline) var(--pano-faq-padding-block);
+	color: var(--pano-faq-answer-color);
+	line-height: 1.6;
+}
+
+.pano-faq__answer > *:first-child {
+	margin-top: 0;
+}
+
+.pano-faq__answer > *:last-child {
+	margin-bottom: 0;
+}
+
+/* ---- Animations (opt-in: only without a reduced-motion preference) ----- */
+@media (prefers-reduced-motion: no-preference) {
+
+	.pano-faq__question {
+		transition: background-color 0.15s ease;
+	}
+
+	.pano-faq__question::after {
+		transition: transform 0.25s ease;
+	}
+}

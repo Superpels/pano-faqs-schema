@@ -1,0 +1,14 @@
+{
+	"name": "pano-faqs-schema",
+	"version": "0.1.0",
+	"private": true,
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build index=./src/index.js view=./src/view.js",
+		"start": "wp-scripts start index=./src/index.js view=./src/view.js",
+		"lint": "wp-scripts lint-js src admin && wp-scripts lint-style 'src/*.css' 'admin/*.css'"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^38.0.1"
+	}
+}

@@ -1,0 +1,52 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "panoramicas/pano-faqs-schema",
+	"version": "0.1.0",
+	"title": "FAQ",
+	"category": "common",
+	"icon": "editor-help",
+	"description": "Accessible FAQ accordion with FAQPage JSON-LD schema",
+	"example": {},
+	"supports": {
+		"html": false
+	},
+	"attributes": {
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object",
+				"properties": {
+					"id":       { "type": "string", "default": "" },
+					"question": { "type": "string", "default": "" },
+					"answer":   { "type": "string", "default": "" }
+				}
+			}
+		},
+		"headingLevel": {
+			"type": "number",
+			"default": 3
+		},
+		"sectionTitle": {
+			"type": "string",
+			"default": ""
+		},
+		"firstOpen": {
+			"type": "boolean",
+			"default": false
+		},
+		"singleOpen": {
+			"type": "boolean",
+			"default": false
+		},
+		"emitSchema": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"textdomain": "pano-faqs-schema",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render.php"
+}

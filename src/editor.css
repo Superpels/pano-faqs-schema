@@ -1,0 +1,32 @@
+/* =========================================================================
+   Pano FAQ — Block editor authoring styles.
+   Only loaded inside the WordPress block editor, not on the front end.
+   ========================================================================= */
+
+/* ---- FAQ item card ------------------------------------------------------- */
+.pano-faq-editor__item {
+	border: 1px solid rgba(0, 0, 0, 0.2);
+	border-radius: 2px;
+	margin-bottom: 0.5rem;
+}
+
+/* ---- Question field (PlainText → <textarea>) ----------------------------- */
+.pano-faq-editor__question {
+	display: block;
+	width: 100%;
+	padding: 0.625rem 0.75rem;
+	font-size: inherit;
+	font-family: inherit;
+	font-weight: 600;
+	background: rgba(0, 0, 0, 0.04);
+	border: none;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+	resize: none;
+	box-sizing: border-box;
+}
+
+/* ---- Answer field (RichText → <div contenteditable>) -------------------- */
+.pano-faq-editor__answer {
+	padding: 0.5rem 0.75rem;
+	min-height: 4rem;
+}
